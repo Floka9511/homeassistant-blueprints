@@ -1,0 +1,22 @@
+blueprint:
+  name: Raspberry Pi täglicher Neustart
+  description: >
+    Startet den gesamten Raspberry Pi (Home Assistant Supervised) automatisch einmal täglich neu.
+    Uhrzeit kann eingestellt werden.
+  domain: automation
+  input:
+    restart_time:
+      name: Uhrzeit für den Neustart
+      description: Wann soll der Neustart erfolgen?
+      selector:
+        time:
+      default: "00:00:10"
+
+trigger:
+  - platform: time
+    at: !input restart_time
+
+action:
+  - service: hassio.host_reboot
+
+mode: single
